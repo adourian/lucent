@@ -126,14 +126,14 @@ REDIS_URL = os.getenv("REDIS_URL")
 redis_client = None
 
 if REDIS_URL:
-    print(f"Connecting to Redis at {REDIS_URL}...")
     try:
         # decode_responses=True makes it return strings, not bytes. Much easier.
         redis_client = redis.from_url(REDIS_URL, decode_responses=True)
         redis_client.ping()
         print("Redis connection successful.")
-    except Exception as e:
-        print(f"Warning: Could not connect to Redis: {e}")
+    except Exception:
+        # Connection errors can include the full URL and its credentials.
+        print("Warning: Could not connect to Redis. Caching is disabled.")
         redis_client = None
 else:
     print("REDIS_URL not set. Caching is disabled.")
