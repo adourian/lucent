@@ -50,7 +50,7 @@ architectural details.
 
 ## Project architecture
 
-```bash
+```text
 lucent/
 |
 ├── backend/
@@ -86,6 +86,7 @@ lucent/
 
 ## Local development
 
+<!-- markdownlint-disable MD033 -->
 <details>
 <summary><strong>Deployed model (v0.3.0)</strong></summary>
 
@@ -96,6 +97,7 @@ lucent/
 | Output | Mean probability and MC-dropout dispersion |
 
 </details>
+<!-- markdownlint-enable MD033 -->
 
 ### Option 1 — Docker
 
@@ -130,9 +132,9 @@ npm ci
 npm run dev                    # http://localhost:5173
 ```
 
-The Vite development server proxies prediction, finance, and usage-event requests to the local
-back-end on `http://127.0.0.1:8000`. To use a different API host, create an
-optional environment file and restart Vite:
+The Vite development server proxies prediction, finance, and usage-event
+requests to the local back-end on `http://127.0.0.1:8000`. To use a different
+API host, create an optional environment file and restart Vite:
 
 ```env
 # frontend/.env
@@ -184,11 +186,17 @@ and is never bundled into the frontend.
 
 ## Continuous integration and deployment
 
-The `dev` and `main` workflows run backend tests and frontend linting, type
-checking, and a production build. Railway is responsible for building the service
-images from the repository Dockerfiles and deploying the connected branch after
-its required CI checks pass; GitHub Actions does not publish duplicate Docker
-images.
+Push changes to `dev`, verify the dev deployments, then merge a `dev` → `main`
+pull request to release to production. GitHub Actions runs backend tests and
+frontend tests, linting, type checking, and a production build on both branches.
+
+Railway builds and runs the backend from `backend/Dockerfile`; enable **Wait for
+CI** in both Railway environments. Vercel builds and hosts the frontend. Its
+production CI gate must be configured separately through
+[Deployment Checks](https://vercel.com/docs/deployment-checks).
+
+Follow the [deployment guide](docs/deployment.md) for the dev-to-production
+workflow, stopping the dev backend, and syncing branches after a release.
 
 ---
 
@@ -200,4 +208,4 @@ MIT
 
 ## Contact
 
-kari.adourian@gmail.com
+<kari.adourian@gmail.com>
